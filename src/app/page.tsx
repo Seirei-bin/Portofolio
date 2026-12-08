@@ -15,7 +15,7 @@ export default function Home() {
     <div className="min-h-screen bg-stone-50 text-stone-950 dark:bg-stone-950 dark:text-stone-50">
       <ScrollProgress />
       <Navbar />
-      <main>
+      <main className="pt-16">
         <HeroSection />
         <AboutBentoSection />
         <ProjectsSection />

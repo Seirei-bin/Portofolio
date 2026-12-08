@@ -39,7 +39,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-stone-200/80 bg-stone-50/90 backdrop-blur-md dark:border-stone-800/80 dark:bg-stone-950/90">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-stone-200/80 bg-stone-50/90 pt-[env(safe-area-inset-top)] backdrop-blur-md dark:border-stone-800/80 dark:bg-stone-950/90">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand */}
           <a
