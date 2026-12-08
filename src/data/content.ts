@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/utils";
+
 export type Lang = "id" | "en";
 
 export type ProjectCategory = "fullstack" | "company-profile";
@@ -254,7 +256,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     title: "TaskFlow",
     subtitle: "Task Management System",
     category: "fullstack",
-    image: "/images/projects/taskflow.jpg",
+    image: withBasePath("/images/projects/taskflow.jpg"),
     stack: ["Laravel 12", "Tailwind CSS", "Alpine.js", "PostgreSQL"],
     year: "2026",
     status: {
@@ -297,7 +299,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     title: "Tickera",
     subtitle: "Enterprise IT Service Desk",
     category: "fullstack",
-    image: "/images/projects/tickera.jpg",
+    image: withBasePath("/images/projects/tickera.jpg"),
     stack: ["Laravel 12", "Tailwind CSS", "PostgreSQL"],
     year: "2026",
     status: {
@@ -340,7 +342,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     title: "Okaneku",
     subtitle: "Personal Wealth Management",
     category: "fullstack",
-    image: "/images/projects/okaneku.jpg",
+    image: withBasePath("/images/projects/okaneku.jpg"),
     stack: ["React", "Tailwind CSS"],
     year: "2025",
     status: {
@@ -383,7 +385,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     title: "Soto Kantin B&B",
     subtitle: "Website Company Profile",
     category: "company-profile",
-    image: "/images/projects/soto-kantin-bb.jpg",
+    image: withBasePath("/images/projects/soto-kantin-bb.jpg"),
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     year: "2025",
     status: {
@@ -429,7 +431,7 @@ export const OTHER_WORKS: OtherWork[] = [
     title: "Deteksi Kelengkapan APD Pengelasan",
     context: "Skripsi S1 Teknik Informatika",
     year: "2025",
-    image: "/images/projects/skripsi-apd-yolov11.jpg",
+    image: withBasePath("/images/projects/skripsi-apd-yolov11.jpg"),
     metrics: [
       { value: "YOLOv11", label: { id: "Arsitektur", en: "Architecture" } },
       { value: "100", label: { id: "Epoch", en: "Epochs" } },
