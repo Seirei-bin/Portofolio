@@ -38,12 +38,12 @@ export function ContactSection() {
             {UI_COPY.contact.subtitle[lang]}
           </p>
 
-          {/* Clean Tactile Action Buttons */}
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          {/* Clean Tactile Action Buttons (balanced grid on mobile, inline on sm+) */}
+          <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-2.5 sm:mt-9 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
             {/* Primary: Send Email */}
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-stone-950 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-stone-800 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
+              className="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-stone-950 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-stone-800 sm:col-span-1 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
             >
               <Mail className="h-4 w-4" />
               <span>{UI_COPY.contact.sendEmail[lang]}</span>
@@ -54,10 +54,20 @@ export function ContactSection() {
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-5 py-3 text-sm font-semibold text-stone-900 shadow-xs transition-all hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-stone-700 dark:hover:bg-stone-800"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-stone-900 shadow-xs transition-all hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 sm:px-5 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-stone-700 dark:hover:bg-stone-800"
             >
               <Copy className="h-4 w-4 text-stone-500" />
               <span>{UI_COPY.contact.copyEmail[lang]}</span>
+            </button>
+
+            {/* Download CV */}
+            <button
+              type="button"
+              onClick={downloadCv}
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-stone-200/80 bg-stone-100/80 px-4 py-3 text-sm font-medium text-stone-700 transition-all hover:-translate-y-0.5 hover:bg-stone-200/70 sm:order-last sm:px-5 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-300 dark:hover:bg-stone-800"
+            >
+              <Download className="h-4 w-4 text-stone-500" />
+              <span>{UI_COPY.contact.downloadCv[lang]}</span>
             </button>
 
             {/* GitHub */}
@@ -65,7 +75,7 @@ export function ContactSection() {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-5 py-3 text-sm font-semibold text-stone-900 shadow-xs transition-all hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-stone-700 dark:hover:bg-stone-800"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-stone-900 shadow-xs transition-all hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 sm:px-5 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-stone-700 dark:hover:bg-stone-800"
             >
               <GitHubIcon className="h-4 w-4" />
               <span>{UI_COPY.contact.openGithub[lang]}</span>
@@ -77,22 +87,12 @@ export function ContactSection() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-5 py-3 text-sm font-semibold text-stone-900 shadow-xs transition-all hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-stone-700 dark:hover:bg-stone-800"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-stone-900 shadow-xs transition-all hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 sm:px-5 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-stone-700 dark:hover:bg-stone-800"
             >
               <LinkedInIcon className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
               <span>{UI_COPY.contact.openLinkedin[lang]}</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-stone-400" />
             </a>
-
-            {/* Download CV */}
-            <button
-              type="button"
-              onClick={downloadCv}
-              className="inline-flex items-center gap-2 rounded-xl border border-stone-200/80 bg-stone-100/80 px-5 py-3 text-sm font-medium text-stone-700 transition-all hover:-translate-y-0.5 hover:bg-stone-200/70 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-300 dark:hover:bg-stone-800"
-            >
-              <Download className="h-4 w-4 text-stone-500" />
-              <span>{UI_COPY.contact.downloadCv[lang]}</span>
-            </button>
           </div>
 
           <p className="mt-6 font-[family-name:var(--font-mono)] text-xs text-stone-500 dark:text-stone-400">

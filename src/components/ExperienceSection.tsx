@@ -76,7 +76,7 @@ export function ExperienceSection() {
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-700 dark:bg-emerald-400" />
               </span>
 
-              <SpotlightCard className="p-6 sm:p-7">
+              <SpotlightCard className="p-5 sm:p-7">
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                   <div>
                     <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-stone-950 sm:text-xl dark:text-stone-50">

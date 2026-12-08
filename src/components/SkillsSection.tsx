@@ -52,7 +52,7 @@ export function SkillsSection() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
               >
-                <SpotlightCard className="h-full p-6 sm:p-7">
+                <SpotlightCard className="h-full p-5 sm:p-7">
                   <div className="flex items-start gap-3.5">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-700/10 dark:text-emerald-400">
                       <Icon className="h-5 w-5" />

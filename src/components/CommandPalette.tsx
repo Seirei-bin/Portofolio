@@ -20,6 +20,7 @@ import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { useApp } from "@/context/AppProviders";
 import { FEATURED_PROJECTS, UI_COPY } from "@/data/content";
 import { PROFILE } from "@/data/profile";
+import { scrollToSection } from "@/lib/utils";
 
 interface CommandItem {
   id: string;
@@ -73,8 +74,7 @@ export function CommandPalette() {
   const items = useMemo<CommandItem[]>(() => {
     const scrollTo = (id: string) => {
       setCommandOpen(false);
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      requestAnimationFrame(() => scrollToSection(id, -64));
     };
 
     const navItems: CommandItem[] = [

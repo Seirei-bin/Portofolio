@@ -11,10 +11,12 @@ export function SmoothScroll() {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+
+    window.__lenis = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -25,6 +27,9 @@ export function SmoothScroll() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      if (window.__lenis === lenis) {
+        delete window.__lenis;
+      }
       lenis.destroy();
     };
   }, []);

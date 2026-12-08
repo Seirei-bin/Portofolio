@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   ArrowDownRight,
@@ -10,11 +10,21 @@ import {
 import { useApp } from "@/context/AppProviders";
 import { UI_COPY } from "@/data/content";
 import { PROFILE } from "@/data/profile";
+import { scrollToSection } from "@/lib/utils";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
 export function HeroSection() {
   const { lang, copyEmail, downloadCv } = useApp();
   const [photoMissing, setPhotoMissing] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const { scrollY } = useScroll();
 
@@ -24,14 +34,13 @@ export function HeroSection() {
     mass: 0.25,
   });
 
-  // Clean multi-layer scroll parallax transforms (exact 0 at top)
+  // Clean multi-layer scroll parallax transforms (desktop only so mobile stack never collides)
   const gridY = useTransform(smoothY, [0, 520], [0, 110]);
   const textY = useTransform(smoothY, [0, 520], [0, 40]);
   const photoY = useTransform(smoothY, [0, 520], [0, -45]);
 
-  const scrollToProjects = () => {
-    const el = document.getElementById("projects");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+  const handleProjectsClick = () => {
+    scrollToSection("projects", -64);
   };
 
   return (
@@ -52,7 +61,10 @@ export function HeroSection() {
       <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-12 lg:px-8 lg:pt-10 lg:pb-14">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Content Column: Outer Parallax Wrapper + Inner Entrance */}
-          <motion.div style={{ y: textY }} className="lg:col-span-7">
+          <motion.div
+            style={isDesktop ? { y: textY } : undefined}
+            className="lg:col-span-7"
+          >
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -62,15 +74,15 @@ export function HeroSection() {
                 {UI_COPY.hero.greeting[lang]}
               </p>
 
-              <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-stone-950 sm:text-5xl sm:leading-[1.08] dark:text-stone-50">
+              <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-stone-950 sm:text-5xl sm:leading-[1.08] dark:text-stone-50">
                 {PROFILE.name}
               </h1>
 
-              <p className="mt-3 font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-emerald-700 sm:text-2xl dark:text-emerald-400">
+              <p className="mt-2.5 font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-emerald-700 sm:mt-3 sm:text-2xl dark:text-emerald-400">
                 {UI_COPY.hero.roleBadge[lang]}
               </p>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-400">
+              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-stone-600 sm:mt-4 sm:text-base dark:text-stone-400">
                 {UI_COPY.hero.description[lang]}
               </p>
 
@@ -78,8 +90,8 @@ export function HeroSection() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={scrollToProjects}
-                  className="inline-flex items-center gap-2 rounded-xl bg-stone-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-stone-800 sm:px-5 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
+                  onClick={handleProjectsClick}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-stone-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-stone-800 sm:px-5 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
                 >
                   <span>{UI_COPY.hero.ctaProjects[lang]}</span>
                   <ArrowDownRight className="h-4 w-4" />
@@ -88,22 +100,22 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={downloadCv}
-                  className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm font-semibold text-stone-900 shadow-xs transition-all hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 sm:px-5 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-stone-700 dark:hover:bg-stone-800"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm font-semibold text-stone-900 shadow-xs transition-all hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 sm:px-5 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-stone-700 dark:hover:bg-stone-800"
                 >
                   <Download className="h-4 w-4" />
                   <span>{UI_COPY.hero.ctaCv[lang]}</span>
                 </button>
               </div>
 
-              {/* Social & Location Row */}
-              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-stone-500 dark:text-stone-400">
+              {/* Social & Email Row */}
+              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-stone-500 sm:gap-x-4 sm:text-sm dark:text-stone-400">
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-transparent px-2 py-1 font-medium transition-colors hover:border-stone-200 hover:bg-white hover:text-stone-950 dark:hover:border-stone-800 dark:hover:bg-stone-900 dark:hover:text-stone-100"
                 >
-                  <GitHubIcon className="h-4 w-4" />
+                  <GitHubIcon className="h-4 w-4 shrink-0" />
                   <span>{PROFILE.githubHandle}</span>
                 </a>
                 <a
@@ -112,16 +124,16 @@ export function HeroSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-transparent px-2 py-1 font-medium transition-colors hover:border-stone-200 hover:bg-white hover:text-stone-950 dark:hover:border-stone-800 dark:hover:bg-stone-900 dark:hover:text-stone-100"
                 >
-                  <LinkedInIcon className="h-4 w-4" />
+                  <LinkedInIcon className="h-4 w-4 shrink-0" />
                   <span>{PROFILE.linkedinHandle}</span>
                 </a>
                 <button
                   type="button"
                   onClick={copyEmail}
                   title={UI_COPY.hero.copyEmail[lang]}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-transparent px-2 py-1 font-medium transition-colors hover:border-stone-200 hover:bg-white hover:text-stone-950 dark:hover:border-stone-800 dark:hover:bg-stone-900 dark:hover:text-stone-100"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-transparent px-2 py-1 font-medium break-all transition-colors hover:border-stone-200 hover:bg-white hover:text-stone-950 sm:break-normal dark:hover:border-stone-800 dark:hover:bg-stone-900 dark:hover:text-stone-100"
                 >
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-4 w-4 shrink-0" />
                   <span>{PROFILE.email}</span>
                 </button>
               </div>
@@ -129,13 +141,13 @@ export function HeroSection() {
           </motion.div>
 
           {/* Right Editorial Profile Photo Column with Parallax */}
-          <div className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
-            <motion.div style={{ y: photoY }}>
+          <div className="relative mx-auto w-full max-w-[260px] sm:max-w-[300px] lg:col-span-5 lg:max-w-none">
+            <motion.div style={isDesktop ? { y: photoY } : undefined}>
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-                className="relative mx-auto aspect-[4/5] w-full max-w-[290px] overflow-hidden rounded-2xl bg-stone-100 shadow-xl shadow-stone-950/10 sm:max-w-[310px] lg:max-w-[320px] dark:bg-stone-950 dark:shadow-black/40"
+                className="relative mx-auto aspect-[4/5] w-full max-w-[260px] overflow-hidden rounded-2xl bg-stone-100 shadow-xl shadow-stone-950/10 sm:max-w-[300px] lg:max-w-[320px] dark:bg-stone-950 dark:shadow-black/40"
               >
                 {!photoMissing ? (
                   // eslint-disable-next-line @next/next/no-img-element

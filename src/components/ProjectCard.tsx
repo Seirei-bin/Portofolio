@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useApp } from "@/context/AppProviders";
@@ -19,6 +19,15 @@ export function ProjectCard({
 }: ProjectCardProps) {
   const { lang } = useApp();
   const cardRef = useRef<HTMLDivElement>(null);
+  const [isTwoCol, setIsTwoCol] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsTwoCol(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -31,15 +40,19 @@ export function ProjectCard({
     mass: 0.25,
   });
 
-  // Outer wrapper parallax (no whileInView y override!)
+  // Outer wrapper parallax (2-col tablet/desktop only so single-col mobile cards never overlap)
   const cardParallaxY = useTransform(
     smoothProgress,
     [0, 1],
-    index % 2 === 1 ? [48, -48] : [-10, 10]
+    index % 2 === 1 ? [40, -40] : [-8, 8]
   );
 
   return (
-    <motion.div ref={cardRef} style={{ y: cardParallaxY }} layout>
+    <motion.div
+      ref={cardRef}
+      style={isTwoCol ? { y: cardParallaxY } : undefined}
+      layout
+    >
       <motion.article
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
