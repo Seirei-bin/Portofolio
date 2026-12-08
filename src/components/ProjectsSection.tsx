@@ -86,7 +86,9 @@ export function ProjectsSection() {
                         <img
                           src={work.image}
                           alt={work.title}
-                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-contain transition-transform duration-300 lg:group-hover:scale-[1.015]"
                         />
                         <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-950/75 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">
                           <Maximize2 className="h-3 w-3" />

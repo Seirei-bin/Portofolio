@@ -8,7 +8,12 @@ export function SmoothScroll() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) return;
+    const isTouchOrSmall =
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 1024;
+
+    // Use native hardware-accelerated touch scroll on phones & tablets
+    if (prefersReducedMotion || isTouchOrSmall) return;
 
     const lenis = new Lenis({
       duration: 1.0,
